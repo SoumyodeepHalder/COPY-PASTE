@@ -183,3 +183,54 @@ put both username and password as 'admin'
 
 # go to contacts page then write and submit form
 see if the input is saved in admin panel
+
+--------------------------------------------------- starting new project : todo app ------------------------------------------------------------
+# initialize project with minimum settings.py config
+in your parent folder right click and open git bash to create project
+django-admin startproject project1
+python manage.py migrate
+python mange.py runserver
+
+# create app1:
+python manage.py startapp app1
+
+# in settings.py install the app 'app1 > apps.py > class App1Config'
+INSTALLED_APPS = [
+    'app1.apps.App1Config',
+
+# in urls.py in projects folder: redirect to the app1 urls.py file
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('app1.urls')),
+]
+
+
+# ui:
+<body class="bg-dark text-white">
+    <div class="w-50 mx-auto my-5 border border-secondary rounded p-5 bg-dark">
+        <form action="/func1" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Task Manager Application</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter Task here">
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+        </form>
+    </div>
+    <div class="w-50 mx-auto">
+        {% for employee in employees %}
+            <!-- Access your fields using dot notation -->
+            <div class="border border-secondary rounded px-3 py-1 mb-1">{{ employee.name }} {{ employee.description }}</div>
+        {% empty %}
+            <li>No records found.</li>
+        {% endfor %}
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
