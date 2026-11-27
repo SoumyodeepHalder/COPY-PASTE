@@ -1,4 +1,4 @@
-# all important files
+# all important files: suu mav u
 1. settings.py
 2. urls.py
 3. urls.py (app1)
