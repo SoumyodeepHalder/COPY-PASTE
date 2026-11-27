@@ -52,18 +52,22 @@ from app1 import views
 
 urlpatterns = [
     path('', views.index, name='home'),
-    path('about', views.about, name='about')
+    path('about', views.about, name='about'),
+    path('contact', views.contact, name='contact')
 ]
 
 # in views.py in app1 folder: write req, res functions
 from django.shortcuts import render
 
-Create your views here. [comment]
+# Create your views here.
 def index(request):
     return render(request, 'index.html')
 
 def about(request):
     return render(request, 'about.html')
+
+def contact(request):
+    return render(request, 'contact.html')
 
 # in templates folder: create a base.html and all other files like index.html, about.html
 base.html:
@@ -85,7 +89,7 @@ index.html:
 {% block body %}index page body{% endblock body %}
 
 ----------------------------------------------------- initialization ends here -----------------------------------------------------------------
-now you have a working website with 2 blank pages
+now you have a working website with 3 blank pages
 next: create input text fields and add them to database
 use bootstrap to create ui fast
 
@@ -112,7 +116,7 @@ use bootstrap to create ui fast
         <a class="navbar-brand" href="#">Navbar</a>
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="/">Home</a>
+            <a class="nav-link" aria-current="page" href="/">Home</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="/about">About</a>
@@ -130,3 +134,52 @@ use bootstrap to create ui fast
     ></script>
   </body>
 </html>
+
+# contact page form: using bootstrap
+{% extends "base.html" %}
+{% block title %}Contact page{% endblock title %}
+
+{% block body %}
+<form class="h-100 w-50 mx-auto" method="post" action="/contact">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="name" class="form-label">Username</label>
+      <input type="text" class="form-control" id="name" name="name" aria-describedby="emailHelp">
+    </div>
+    <div class="mb-3">
+      <label for="exampleInputPassword1" class="form-label">Password</label>
+      <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+    </div>
+    
+    <button type="submit" class="btn btn-primary mt-5">Submit</button>
+  </form>
+{% endblock body %}
+
+# in models.py create a model:
+from django.db import models
+
+# Create your models here. [comment] [textfield, datefield is also available other that charfield]
+class Contact(models.Model):
+    Username=models.CharField(max_length=100)
+    Password=models.CharField(max_length=100)
+
+
+# register your model
+from django.contrib import admin
+from app1.models import Contact
+
+# Register your models here. [comment]
+admin.site.register(Contact)
+
+# make migrations
+python maname.py makemigrations
+python maname.py migrate
+
+# create super user called admin for logging into amdin panel
+python manage.py createsuperuser
+put both username and password as 'admin'
+
+# now go to 'localhost:8000/admin" and enter both username and password as 'admin'
+
+# go to contacts page then write and submit form
+see if the input is saved in admin panel
