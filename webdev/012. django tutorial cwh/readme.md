@@ -1,17 +1,17 @@
 # first start a project
 django-admin startproject project1
 
-## run server
+# run server
 python manage.py runserver
 
-### create an app
+# create an app
 python manage.py startapp app1
 
-create initial migrations
+# create initial migrations
 python manage.py makemigrations
 python manage.py migrate
 
-in settings.py in project folder:
+# in settings.py in project folder:
 allow all hosts for now
 ALLOWED_HOSTS = ["*"]
 
