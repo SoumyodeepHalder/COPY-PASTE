@@ -1,10 +1,10 @@
-first start a project
+# first start a project
 django-admin startproject project1
 
-run server
+## run server
 python manage.py runserver
 
-create an app
+### create an app
 python manage.py startapp app1
 
 create initial migrations
