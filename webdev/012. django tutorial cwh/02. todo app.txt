@@ -39,7 +39,7 @@ urlpatterns = [
 #4 models.py:
 from django.db import models
 
-Create your models here. [comment]
+# Create your models here.
 class Task(models.Model):
     name = models.CharField(max_length=100)
 
@@ -50,14 +50,14 @@ class Task(models.Model):
 from django.contrib import admin
 from .models import Task  # Import your model
 
-Register your model here [comment]
+# Register your model here
 admin.site.register(Task)
 
 #6 views.py
 from django.shortcuts import render, redirect
 from app1.models import Task
 
-Create your views here. [comment]
+# Create your views here.
 def index(request):
     return render(request, 'index.html', {'employees': Task.objects.all()})
 
@@ -68,12 +68,7 @@ def func1(request):
         temp.save()
     return redirect('/')
 
-def success(request):
-    return render(request, 'success.html')
-
-# create templates folder inside app1 folder
-
-#7 ui:
+#7 ui: create templates folder inside app1 folder
 <body class="bg-dark text-white">
     <div class="w-50 mx-auto my-5 border border-secondary rounded p-5 bg-dark">
         <form action="/func1" method="post">
@@ -99,3 +94,8 @@ def success(request):
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
         crossorigin="anonymous"></script>
 </body>
+
+
+FINALLY MAKE MIGRATIONS:
+python manage.py makemigrations
+python manage.py migrate
