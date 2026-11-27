@@ -1,1 +1,101 @@
+# all important files
+1. settings.py
+2. urls.py
+3. urls.py (app1)
+4. models.py
+5. admin.py
+6. views.py
+7. user interface html files
 
+# initialize
+in your parent folder right click and open git bash to create project
+django-admin startproject project1
+python manage.py migrate
+python mange.py runserver
+python manage.py startapp app1
+
+#1 settings.py
+INSTALLED_APPS = [
+    'app1.apps.App1Config',
+
+#2 urls.py in projects folder
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('app1.urls')),
+]
+
+#3 urls.py in app1 folder:
+from django.urls import path
+from app1 import views
+
+urlpatterns = [
+    path('', views.index, name='home'),
+    path('func1', views.func1),
+]
+
+#4 models.py:
+from django.db import models
+
+Create your models here. [comment]
+class Task(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+#5 admin.py:
+from django.contrib import admin
+from .models import Task  # Import your model
+
+Register your model here [comment]
+admin.site.register(Task)
+
+#6 views.py
+from django.shortcuts import render, redirect
+from app1.models import Task
+
+Create your views here. [comment]
+def index(request):
+    return render(request, 'index.html', {'employees': Task.objects.all()})
+
+def func1(request):
+    name=request.POST.get('name', 'default')
+    if name!='':
+        temp=Task(name=name)
+        temp.save()
+    return redirect('/')
+
+def success(request):
+    return render(request, 'success.html')
+
+# create templates folder inside app1 folder
+
+#7 ui:
+<body class="bg-dark text-white">
+    <div class="w-50 mx-auto my-5 border border-secondary rounded p-5 bg-dark">
+        <form action="/func1" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Task Manager Application</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter Task here">
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+        </form>
+    </div>
+    <div class="w-50 mx-auto">
+        {% for employee in employees %}
+            <!-- Access your fields using dot notation -->
+            <div class="border border-secondary rounded px-3 py-1 mb-1">{{ employee.name }} {{ employee.description }}</div>
+        {% empty %}
+            <li>No records found.</li>
+        {% endfor %}
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
