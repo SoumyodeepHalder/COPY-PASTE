@@ -1,0 +1,8 @@
+# introduction
+this app will be a single page todo app with task completion check and delete button
+taking inspiration from shreys code
+
+# initialization
+django-admin startproject project1
+python maname.py migrate
+python manamge.py runserver
