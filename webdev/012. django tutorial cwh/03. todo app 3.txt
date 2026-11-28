@@ -6,3 +6,43 @@ taking inspiration from shreys code
 django-admin startproject project1
 python maname.py migrate
 python manamge.py runserver
+python manage.py startapp app1
+
+#1 settings.py
+INSTALLED_APPS = [
+    'app1.apps.App1Config',
+
+#2 urls.py (project1)
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('app1.urls')),
+]
+
+#3 urls.py
+from django.urls import path
+from app1 import views
+
+app_name='todos'
+urlpatterns = [
+    path('', views.IndexView.as_view(), name='index'),
+    path('<int:todo_id>/delete', views.delete, name='delete'),
+    path('<int:todo_id>/update', views.update, name='update'),
+    path('add/', views.add, name='add')
+]
+
+#4 models.py
+from django.db import models
+
+class Todo(models.Model):
+    title = models.CharField(max_length=100)
+    created_at = models.DateTimeField('Created', auto_now_add=True)
+    update_at = models.DateTimeField('Updated', auto_now=True)
+    isCompleted = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title
+
+#5 admin.py
