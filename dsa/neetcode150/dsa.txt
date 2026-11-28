@@ -1,0 +1,58 @@
+1. contains duplicates
+def containsDuplicate(nums: list[int]) -> bool:
+    hashset = set()
+
+    for n in nums:
+        if n in hashset:
+            return True
+        hashset.add(n)
+    return False
+
+if __name__=="__main__":
+    print(containsDuplicate([1,2,3,4,1,5]))
+
+2. valid anagram
+def isAnagram(s: str, t: str)->bool:
+    if len(s) != len(t):
+        return False
+    
+    countS, countT = {}, {}
+
+    for i in range(len(s)):
+        countS[s[i]]=1+countS.get(s[i],0)
+        countT[t[i]]=1+countT.get(t[i],0)
+    for c in countS:
+        if countS[c] != countT.get(c,0):
+            return False
+    return True
+
+if __name__=="__main__":
+    print(isAnagram("anagram", "nagaram"))
+    print(isAnagram("cat","rat"))
+
+3. two sum
+def twoSum(nums: list[int], target: int)->list[int]:
+    hashmap={}
+    for i, val in enumerate(nums):
+        if target-val in hashmap:
+            return [hashmap[target-val], i]
+        hashmap[val]=i
+
+if __name__=="__main__":
+    print(twoSum([1,2,5,3], 4))
+
+4. group anagram
+from collections import defaultdict
+
+def groupAnagrams(strs: list[str])->list[list[str]]:
+    hashmap=defaultdict(list)
+    for n in strs:
+        arr=[0]*26
+        for m in n:
+            arr[ord(m)-ord("a")]+=1
+        hashmap[tuple(arr)].append(n)
+    
+    return hashmap.values()
+
+if __name__=="__main__":
+    print(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
