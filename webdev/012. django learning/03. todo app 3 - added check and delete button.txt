@@ -4,8 +4,8 @@ taking inspiration from shreys code
 
 # initialization
 django-admin startproject project1
-python maname.py migrate
-python manamge.py runserver
+python manage.py migrate
+python manage.py runserver
 python manage.py startapp app1
 
 #1 settings.py
