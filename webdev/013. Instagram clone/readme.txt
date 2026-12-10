@@ -1,1 +1,1 @@
-hero section template is hero section from now onwards
+hero section template is instagram from now onwards
