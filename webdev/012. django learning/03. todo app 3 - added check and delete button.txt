@@ -89,9 +89,9 @@ def update(request, todo_id):
 
 # migrate
 python manage.py makemigrations
-python maname.py migrate
+python manage.py migrate
 
-#7 templates
+#7 templates [app1 > templates > app1 > base.html]
 base.html
 {% load static %}
 <!doctype html>
@@ -163,14 +163,16 @@ index.html:
     <div class="offset-md-2 col-lg-6">
       <div class="list-group">
         {% for todo in todo_list %}
-        <div class="list-group-item {% if todo.isCompleted %} todo-complete {% endif %}">
-          <form style="display: inline;" method="post" action="{% url 'app1:update' todo.id %}">
-            {% csrf_token %}
-            <input type="checkbox" name="isCompleted" onchange="this.form.submit()" {% if todo.isCompleted %} checked
-              {% endif %} class="todo-status-checkbox"
-              title="{% if not todo.isCompleted %} mark as done {% else %} mark undone {% endif %}">
-          </form>
-          {{ todo.title }}
+        <div class="list-group-item d-flex justify-content-between {% if todo.isCompleted %} todo-complete {% endif %}">
+          <div>
+            <form style="display: inline;" method="post" action="{% url 'app1:update' todo.id %}">
+              {% csrf_token %}
+              <input type="checkbox" name="isCompleted" onchange="this.form.submit()" {% if todo.isCompleted %} checked
+                {% endif %} class="todo-status-checkbox"
+                title="{% if not todo.isCompleted %} mark as done {% else %} mark undone {% endif %}">
+            </form>
+            {{ todo.title }}
+          </div>
           <a href="{% url 'app1:delete' todo.id %}" title="Delete">
             <i class="far fa-trash-alt"></i>
           </a>
