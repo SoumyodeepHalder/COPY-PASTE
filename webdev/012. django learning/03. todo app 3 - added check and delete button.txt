@@ -51,10 +51,6 @@ from .models import Todo
 
 admin.site.register(Todo)
 
-# migrate
-python manage.py makemigrations
-python maname.py migrate
-
 #6 views.py
 from django.shortcuts import get_object_or_404, redirect
 from django.views import generic
@@ -90,6 +86,10 @@ def update(request, todo_id):
 
     todo.save()
     return redirect('app1:index')
+
+# migrate
+python manage.py makemigrations
+python maname.py migrate
 
 #7 templates
 base.html
