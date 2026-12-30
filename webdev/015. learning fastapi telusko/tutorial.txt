@@ -1,0 +1,20 @@
+create a virtual environment:
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+
+install fastapi and uvicorn:
+pip install fastapi uvicorn
+
+first program: main.py
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get('/')
+def greet():
+    return "welcome to my website"
+
+start server:
+uvicorn main:app --reload
+then go to localhost:8000 to see the following
+"welcome to my website"
